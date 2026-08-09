@@ -1,0 +1,119 @@
+{
+  "name": "experthub-kilo-extension",
+  "displayName": "ExpertHub - 领域专家智能体客户端",
+  "description": "ExpertHub 的 Kilo Code 定制扩展包：通过 MCP 连接专家 Agent 后端，支持对话、Skill 同步与本地执行。",
+  "version": "0.1.0",
+  "publisher": "experthub",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionPack": [
+    "kilocode.Kilo-Code"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "experthub.selectAgent",
+        "title": "ExpertHub: 选择领域 Agent"
+      },
+      {
+        "command": "experthub.selectProject",
+        "title": "ExpertHub: 选择项目"
+      },
+      {
+        "command": "experthub.listSkills",
+        "title": "ExpertHub: Skill 目录"
+      },
+      {
+        "command": "experthub.runSkill",
+        "title": "ExpertHub: 运行 Skill"
+      },
+      {
+        "command": "experthub.setToken",
+        "title": "ExpertHub: 配置访问令牌"
+      },
+      {
+        "command": "experthub.chat",
+        "title": "ExpertHub: 发起对话"
+      },
+      {
+        "command": "experthub.openChat",
+        "title": "ExpertHub: 打开对话"
+      },
+      {
+        "command": "experthub.syncSkills",
+        "title": "ExpertHub: 同步 Skills"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "experthub",
+          "title": "ExpertHub",
+          "icon": "resources/experthub.svg"
+        }
+      ]
+    },
+    "views": {
+      "experthub": [
+        {
+          "id": "experthub.chatView",
+          "name": "对话",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ExpertHub",
+      "properties": {
+        "experthub.token": {
+          "type": "string",
+          "default": "",
+          "description": "ExpertHub 访问令牌（对应 MCP 配置 environment.API_KEY）"
+        },
+        "experthub.mockBridgeCommand": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": ["node", "./mock/mcp-bridge.js"],
+          "description": "Mock 专家 Agent MCP Bridge 的启动命令"
+        },
+        "experthub.skillsCacheDir": {
+          "type": "string",
+          "default": ".kilo/skills",
+          "description": "Skill 本地缓存目录（项目级）"
+        },
+        "experthub.keepSkillVersions": {
+          "type": "number",
+          "default": 2,
+          "description": "本地保留的 Skill 最近版本数（支持回滚）"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "package": "vsce package",
+    "mock": "node ./mock/mcp-bridge.js",
+    "demo": "node ./scripts/demo.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.0.0"
+  }
+}

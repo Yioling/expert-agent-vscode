@@ -1,0 +1,25 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  // ===========================================================================
+  // kilo.jsonc —— ExpertHub kilo 定制扩展的 MCP 配置
+  //
+  // 本项目级配置让 Kilo Code（或本扩展）连接 Mock 专家 Agent MCP Bridge。
+  // 将本文件放到 VS Code 工作区根目录即可（项目级优先于全局 ~/.config/kilo）。
+  //
+  // 说明：
+  //   - type: local 表示通过 stdio 启动本地子进程
+  //   - command 指向本仓库的 mock/mcp-bridge.js
+  //   - environment.API_KEY 用于注入 ExpertHub 令牌（F-14），此处留空由扩展注入
+  // ===========================================================================
+  "mcp": {
+    "experthub": {
+      "type": "local",
+      "command": ["node", "./mock/mcp-bridge.js"],
+      "environment": {
+        "API_KEY": ""
+      },
+      "enabled": true,
+      "timeout": 30000
+    }
+  }
+}
